@@ -1,0 +1,91 @@
+ACADEMY: Bright Path Academy, Islamabad (FICTIONAL - sirf testing ke liye)
+
+Q: Bright Path Academy kya hai aur kahan hai?
+A: Bright Path Academy Islamabad ka ek IELTS aur Computer Skills training institute hai. Address: Office 12, 2nd Floor, Zeta Plaza, Blue Area, Islamabad. Phone/WhatsApp: 0300-1234567. Email: info@brightpath.example
+
+Q: Academy mein kaun se courses available hain?
+A: Chaar courses available hain: 1) IELTS Preparation, 2) Spoken English, 3) Computer Basics & MS Office, 4) Advanced Computer Skills.
+
+Q: IELTS Preparation course kya hai aur kitne din ka hai?
+A: IELTS Preparation course 8 hafte (2 mahine) ka hai. Is mein Listening, Reading, Writing aur Speaking, chaaron modules cover hote hain. Har hafte ek mock test hota hai aur aakhri hafte mein full-length mock exam hota hai. Dono Academic aur General Training ki tayyari karwayi jati hai.
+
+Q: IELTS course ki fee kitni hai?
+A: IELTS Preparation ki fee Rs. 25,000 hai (8 hafte). Isme study material aur 8 mock tests shamil hain. Admission fee alag se Rs. 2,000 hai.
+
+Q: Spoken English course ki fee aur duration kya hai?
+A: Spoken English course 3 mahine ka hai aur fee Rs. 6,000 per month hai (total Rs. 18,000). Is mein conversation practice, pronunciation, grammar basics aur presentation skills sikhai jati hain. Beginners aur intermediate dono ke liye hai.
+
+Q: Computer Basics & MS Office ki fee aur duration kya hai?
+A: Computer Basics & MS Office course 2 mahine ka hai aur fee Rs. 12,000 hai. Is mein computer basics, typing, MS Word, Excel, PowerPoint aur internet/email use sikhaya jata hai. Beginners ke liye bilkul theek hai.
+
+Q: Advanced Computer Skills mein kya sikhaya jata hai?
+A: Advanced Computer Skills course 3 mahine ka hai aur fee Rs. 30,000 hai. Is mein advanced Excel (formulas, pivot tables), basic Python programming, graphic design basics (Canva) aur freelancing ke liye profile banana sikhaya jata hai. Prerequisite: Computer Basics aana zaroori hai ya pehle Computer Basics & MS Office course karna hoga.
+
+Q: Sab courses ki fees ek jagah bata dein
+A: Fees: IELTS Preparation Rs. 25,000 (8 hafte). Spoken English Rs. 6,000 per month (3 mahine, total Rs. 18,000). Computer Basics & MS Office Rs. 12,000 (2 mahine). Advanced Computer Skills Rs. 30,000 (3 mahine). Admission fee Rs. 2,000 (ek baar, har course par).
+
+Q: Kya fee installments mein de sakte hain?
+A: Ji, IELTS aur Advanced Computer Skills ki fee 2 installments mein de sakte hain: pehli installment admission ke waqt aur doosri course ke 4th hafte tak. Spoken English mahine ke hisab se hi di jati hai. Computer Basics ki fee ek saath leni hoti hai.
+
+Q: Kya koi discount milta hai?
+A: Ji, 2 courses ek saath lene par doosre course par 10% discount milta hai. Students ko valid student card dikhane par bhi 10% discount milta hai. Dono discounts ek saath combine nahi hote.
+
+Q: Kya fee refund hoti hai?
+A: Admission fee non-refundable hai. Course fee pehli class ke baad 3 din ke andar refund ho sakti hai. Uske baad refund nahi diya jata.
+
+Q: IELTS ki classes ki timings kya hain?
+A: IELTS ke 3 batches hain: Morning 9:00 AM - 11:00 AM, Evening 5:00 PM - 7:00 PM, aur Weekend batch Saturday-Sunday 10:00 AM - 2:00 PM. Morning aur Evening batch Monday se Friday hote hain.
+
+Q: Spoken English ki classes ki timings kya hain?
+A: Spoken English ke 2 batches hain: Morning 11:30 AM - 12:30 PM aur Evening 7:00 PM - 8:00 PM. Classes Monday se Friday hoti hain.
+
+Q: Computer courses ki timings kya hain?
+A: Computer Basics & MS Office: Morning 9:00 AM - 11:00 AM aur Evening 4:00 PM - 6:00 PM, Monday se Friday. Advanced Computer Skills: sirf Evening batch 6:00 PM - 8:00 PM, Monday se Thursday.
+
+Q: Academy kab band hoti hai?
+A: Academy Monday se Saturday 9:00 AM se 8:00 PM tak khuli hoti hai. Sunday ko sirf weekend batch ki classes hoti hain. Public holidays par academy band rehti hai.
+
+Q: Admission ka process kya hai?
+A: Admission ke 3 aasan steps hain: 1) Academy visit karein ya WhatsApp par rabta karein, 2) Admission form fill karein, 3) Admission fee aur pehli installment jama karwayein. Pehle din CNIC ki copy aur 2 passport size photos chahiye hongi.
+
+Q: Admission ke liye kya conditions hain? Minimum qualification?
+A: Spoken English aur Computer Basics ke liye koi minimum qualification nahi. IELTS ke liye kam az kam Matric pass hona behtar hai aur basic English samajhna zaroori hai. Advanced Computer Skills ke liye Computer Basics ka knowledge chahiye.
+
+Q: Naya batch kab shuru hota hai?
+A: Har mahine ki 1 tareekh ko naya batch shuru hota hai. Weekend IELTS batch har mahine ki pehli Saturday se shuru hota hai. Seats limited hain, har batch mein maximum 20 students.
+
+Q: Kya demo class mil sakti hai?
+A: Ji, pehli class free demo class hoti hai. Agar pasand na aaye to admission fee ke ilawa course fee refund ho jati hai (refund policy ke mutabiq).
+
+Q: Kya online classes bhi hoti hain?
+A: Ji, IELTS Preparation aur Spoken English ke online batches Zoom par available hain, un ki fee on-campus ke barabar hai. Computer courses sirf on-campus hain kyunke practical lab zaroori hai.
+
+Q: Kya ladkiyon ke liye alag batch hai?
+A: Ji, IELTS aur Spoken English ka ek Girls-only evening batch (5:00 PM - 7:00 PM) available hai. Academy mein female staff bhi mojood hai.
+
+Q: IELTS mock test kab hota hai aur kya exam fee shamil hai?
+A: Har hafte ek mock test hota hai. Asli IELTS exam ki fee academy ki fee mein shamil nahi hai. Exam British Council ya IDP mein alag se book karwana hota hai. Academy booking process mein rehnumayi kar deti hai.
+
+Q: IELTS mein kitne band ki guarantee hai?
+A: Academy kisi specific band score ki guarantee nahi deti. Result student ki mehnat aur practice par depend karta hai. Hamare students ko tayyari ke liye mock tests aur personal feedback diya jata hai.
+
+Q: Teachers kaun hain aur kitne experienced hain?
+A: IELTS ke teachers ke paas kam az kam 5 saal ka IELTS teaching experience hai. Computer instructors IT graduates hain. Spoken English ke teachers English literature ya linguistics graduate hain.
+
+Q: Kya certificate milta hai?
+A: Ji, har course complete karne par Bright Path Academy ka certificate diya jata hai, jis ke liye 80% attendance zaroori hai. Ye certificate asli IELTS result ki jagah nahi hota.
+
+Q: Computer lab mein kya facilities hain?
+A: Computer lab mein har student ke liye alag computer hai, high-speed internet hai, aur UPS backup bhi hai. Students lab mein class ke ilawa practice ke liye bhi 1 ghanta extra use kar sakte hain.
+
+Q: Kya payment ke liye online options hain?
+A: Ji, fee Cash, bank transfer, JazzCash aur Easypaisa se ada ki ja sakti hai. Payment ke baad receipt zaroor lein.
+
+Q: Agar class miss ho jaye to kya karein?
+A: Maximum 2 classes miss hone par recorded lecture ya extra class di jati hai. Pehle teacher ko inform karna zaroori hai. 80% attendance ke bina certificate nahi milta.
+
+Q: Parking ya transport ki sahulat hai?
+A: Zeta Plaza ke saath parking available hai. Academy ki taraf se transport ki sahulat nahi hai. Blue Area metro bus station walking distance par hai.
+
+Q: Contact kaise karein ya consultation kaise book karein?
+A: WhatsApp ya call karein: 0300-1234567. Aap ye chat mein apna naam, phone number aur course bata dein, to hamari team aap se follow-up karegi.

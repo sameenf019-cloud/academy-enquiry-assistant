@@ -1,0 +1,9 @@
+venv/
+.venv/
+.streamlit/
+chroma_db/
+leads.csv
+credentials.json
+.env
+__pycache__/
+*.pyc
