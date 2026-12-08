@@ -17,7 +17,6 @@ try:
 except ImportError:
     pass
 
-import csv
 import hmac
 import os
 import re
@@ -26,6 +25,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import streamlit as st
+
+import leads_store
 
 # =====================================================================
 # CONFIG  (the only block you edit per client)
@@ -41,7 +42,6 @@ PHONE = "0300-1234567"
 EMAIL = "info@brightpath.example"
 ADDRESS = "Office 12, 2nd Floor, Zeta Plaza, Blue Area, Islamabad"
 FAQ_FILE = "faq_islamabad_academy.txt"
-LEADS_FILE = "leads.csv"
 
 COURSES = {
     "IELTS Preparation": "8 weeks. All four modules, a mock test every week.",
@@ -99,31 +99,23 @@ def contact_line() -> str:
 
 
 # =====================================================================
-# Lead storage  (swap this ONE function for Google Sheets later)
+# Lead storage  (Google Sheets if configured, otherwise leads.csv - see leads_store.py)
 # =====================================================================
-LEAD_FIELDS = ["timestamp", "name", "phone", "course", "batch", "message"]
-
-
-def save_lead(data: dict) -> None:
-    """Append one lead to leads.csv. Raises OSError if the file cannot be written."""
-    path = Path(LEADS_FILE)
-    is_new = not path.exists()
-    row = {"timestamp": datetime.now(PKT).strftime("%Y-%m-%d %H:%M:%S"), **data}
-    # utf-8-sig only on creation so Excel opens Urdu names correctly without repeating the BOM
-    with path.open("w" if is_new else "a", newline="", encoding="utf-8-sig" if is_new else "utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=LEAD_FIELDS)
-        if is_new:
-            writer.writeheader()
-        writer.writerow({k: row.get(k, "") for k in LEAD_FIELDS})
+def init_leads_store() -> None:
+    """Read the Google Sheets settings from secrets (or environment variables)."""
+    info = None
+    try:
+        info = dict(st.secrets["gcp_service_account"])
+    except Exception:
+        info = get_secret("GOOGLE_SERVICE_ACCOUNT_JSON")
+    leads_store.configure(info, get_secret("GOOGLE_SHEET_ID"))
 
 
 def load_leads():
-    """Return all leads as a DataFrame (empty if none yet)."""
+    """Return (DataFrame of all leads, source)."""
     import pandas as pd
-    path = Path(LEADS_FILE)
-    if not path.exists():
-        return pd.DataFrame(columns=LEAD_FIELDS)
-    return pd.read_csv(path, dtype=str, encoding="utf-8-sig").fillna("")
+    rows, source = leads_store.load_leads()
+    return pd.DataFrame(rows, columns=leads_store.LEAD_FIELDS).fillna(""), source
 
 
 # =====================================================================
@@ -291,8 +283,8 @@ def render_lead_form() -> None:
         st.error("Please tick the consent box so we can contact you.")
     else:
         try:
-            save_lead({"name": name.strip(), "phone": clean_phone, "course": course,
-                       "batch": batch, "message": note.strip()})
+            leads_store.save_lead({"name": name.strip(), "phone": clean_phone, "course": course,
+                                   "batch": batch, "message": note.strip()})
         except OSError:
             traceback.print_exc()
             st.error(f"We could not save your details. Please {contact_line()}.")
@@ -365,7 +357,10 @@ def render_admin() -> None:
                 st.error("Wrong password.")
         return
 
-    df = load_leads()
+    df, source = load_leads()
+    if leads_store.sheets_enabled() and source == "csv":
+        st.warning("Could not reach Google Sheets, so this list shows only the local backup file.")
+    st.caption("Source: Google Sheets" if source == "sheet" else "Source: local file (leads.csv)")
     if df.empty:
         st.info("No enquiries yet. They will appear here after a student submits the form.")
         return
@@ -391,6 +386,7 @@ def main() -> None:
     st.set_page_config(page_title=f"{ACADEMY_NAME} - Enquiry Assistant", page_icon=LOGO_EMOJI,
                        layout="wide", initial_sidebar_state="expanded")
     inject_css()
+    init_leads_store()
 
     if st.query_params.get("page") == "admin":
         render_admin()

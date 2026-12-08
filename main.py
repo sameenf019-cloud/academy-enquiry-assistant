@@ -13,6 +13,7 @@ Endpoints
 Environment variables
     GROQ_API_KEY      required (used by rag.py)
     ALLOWED_ORIGINS   optional, comma separated, default "*" (restrict to the frontend URL before real clients)
+    GOOGLE_SHEET_ID / GOOGLE_SERVICE_ACCOUNT_JSON   optional, save leads to Google Sheets (else leads.csv)
     ADMIN_API_KEY     optional, enables GET /leads
 
 Run locally:  uvicorn main:app --port 8000     then open http://localhost:8000/docs
@@ -26,34 +27,27 @@ try:
 except ImportError:
     pass
 
-import csv
 import hmac
 import logging
 import os
 import re
-import threading
 from contextlib import asynccontextmanager
-from datetime import datetime, timedelta, timezone
-from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+import leads_store
 import rag
 
 # ---------------- Config ----------------
 FAQ_FILE = "faq_islamabad_academy.txt"
-LEADS_FILE = "leads.csv"
-LEAD_FIELDS = ["timestamp", "name", "phone", "course", "batch", "message"]
-PKT = timezone(timedelta(hours=5))   # Pakistan time
 
 logger = logging.getLogger("enquiry-api")
 logging.basicConfig(level=logging.INFO)
 
 state = {"ready": False, "chunks": 0}
-_lead_lock = threading.Lock()
 
 
 # ---------------- Startup ----------------
@@ -62,6 +56,8 @@ async def lifespan(app: FastAPI):
     """Index the FAQ once when the server starts."""
     if not os.environ.get("GROQ_API_KEY"):
         logger.warning("GROQ_API_KEY is not set - /chat will fail until it is.")
+    leads_store.configure(os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON"), os.environ.get("GOOGLE_SHEET_ID"))
+    logger.info("Lead storage: %s", "Google Sheets" if leads_store.sheets_enabled() else "local leads.csv")
     try:
         state["chunks"] = rag.ingest(FAQ_FILE)
         state["ready"] = True
@@ -116,26 +112,6 @@ def normalize_phone(raw: str) -> str | None:
     return f"0{m.group(1)}" if m else None
 
 
-def _safe_cell(value: str) -> str:
-    """Stop spreadsheet formula injection (cells starting with = + - @)."""
-    return "'" + value if value[:1] in ("=", "+", "-", "@") else value
-
-
-def save_lead(data: dict) -> None:
-    """Append one lead to leads.csv. Swap this ONE function for Google Sheets/Supabase later."""
-    path = Path(LEADS_FILE)
-    row = {"timestamp": datetime.now(PKT).strftime("%Y-%m-%d %H:%M:%S"),
-           **{k: _safe_cell(str(v)) for k, v in data.items()}}
-    with _lead_lock:
-        is_new = not path.exists()
-        with path.open("w" if is_new else "a", newline="",
-                       encoding="utf-8-sig" if is_new else "utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=LEAD_FIELDS)
-            if is_new:
-                writer.writeheader()
-            writer.writerow({k: row.get(k, "") for k in LEAD_FIELDS})
-
-
 # ---------------- Endpoints ----------------
 @app.get("/")
 def root():
@@ -174,8 +150,8 @@ def lead(req: LeadRequest):
     if not phone:
         raise HTTPException(status_code=422, detail="Please enter a valid Pakistani mobile number, e.g. 0300-1234567.")
     try:
-        save_lead({"name": req.name.strip(), "phone": phone, "course": req.course.strip(),
-                   "batch": req.batch.strip(), "message": req.message.strip()})
+        leads_store.save_lead({"name": req.name.strip(), "phone": phone, "course": req.course.strip(),
+                               "batch": req.batch.strip(), "message": req.message.strip()})
     except OSError:
         logger.exception("Could not save lead")
         raise HTTPException(status_code=500, detail="Could not save your details. Please contact the academy directly.")
@@ -189,8 +165,5 @@ def leads(x_admin_key: str | None = Header(default=None)):
         raise HTTPException(status_code=404, detail="Not found.")
     if not x_admin_key or not hmac.compare_digest(x_admin_key.encode(), expected.encode()):
         raise HTTPException(status_code=401, detail="Invalid admin key.")
-    path = Path(LEADS_FILE)
-    if not path.exists():
-        return []
-    with _lead_lock, path.open(newline="", encoding="utf-8-sig") as f:
-        return list(csv.DictReader(f))
+    rows, _source = leads_store.load_leads()
+    return rows
